@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Get a Quote — Crafted</title>
+  <meta name="description" content="Start your home design project with Crafted. Fill out our quote form and we'll respond within 24 hours."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    .contact-page {
+      background: var(--charcoal);
+      min-height: 100vh;
+      padding: 160px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-page::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          87deg,
+          transparent 0px, transparent 26px,
+          rgba(255,255,255,.014) 26px, rgba(255,255,255,.014) 27px
+        );
+      pointer-events: none;
+    }
+    .contact-page::after {
+      content: '';
+      position: absolute;
+      top: -300px; right: -300px;
+      width: 900px; height: 900px;
+      background: radial-gradient(circle, rgba(245,166,35,.04) 0%, transparent 58%);
+      pointer-events: none;
+    }
+    .contact-page-glow {
+      position: absolute;
+      bottom: -200px; left: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(92,51,23,.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Trust badges row */
+    .trust-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .82rem;
+      color: rgba(255,255,255,.5);
+      font-weight: 500;
+    }
+    .trust-item__dot {
+      width: 7px; height: 7px;
+      background: var(--yellow);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Form heading */
+    .form-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      color: rgba(255,255,255,.55);
+      letter-spacing: .04em;
+      margin-bottom: 22px;
+      font-family: var(--font-body);
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    /* Service options as visual selector */
+    .service-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    @media (max-width:580px) { .service-options { grid-template-columns: 1fr 1fr; } }
+
+    .svc-opt {
+      position: relative;
+    }
+    .svc-opt input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+    .svc-opt label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 12px 13px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      transition: all var(--t) var(--ease);
+    }
+    .svc-opt label:hover {
+      background: rgba(255,255,255,.08);
+      border-color: rgba(245,166,35,.3);
+    }
+    .svc-opt input:checked + label {
+      background: rgba(245,166,35,.1);
+      border-color: var(--yellow);
+    }
+    .svc-opt__name {
+      font-size: .8rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.85);
+      line-height: 1.3;
+    }
+    .svc-opt__price {
+      font-size: .72rem;
+      color: var(--yellow);
+      font-weight: 600;
+    }
+
+    /* Char counter */
+    .form-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .form-note {
+      font-size: .78rem;
+      color: rgba(255,255,255,.35);
+    }
+
+    /* Response guarantee strip */
+    .response-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      padding: 16px 20px;
+      background: rgba(245,166,35,.07);
+      border: 1px solid rgba(245,166,35,.15);
+      border-radius: var(--r-md);
+    }
+    .response-strip__ico {
+      width: 34px; height: 34px;
+      background: rgba(245,166,35,.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--yellow);
+      flex-shrink: 0;
+    }
+    .response-strip__ico svg { width: 16px; height: 16px; }
+    .response-strip p {
+      font-size: .82rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.5;
+    }
+    .response-strip strong { color: var(--yellow); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__name">Craft<span>ed</span></span>
+        <span class="nav__sub">Home Design &amp; Remodeling</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="index.html"    class="nav__link">Home</a>
+        <a href="services.html" class="nav__link">Services</a>
+        <a href="process.html"  class="nav__link">Process</a>
+        <a href="portfolio.html"class="nav__link">Portfolio</a>
+        <a href="faq.html"      class="nav__link">FAQ</a>
+      </nav>
+      <a href="contact.html" class="btn btn--yellow nav__cta-d">Get a Quote</a>
+      <button class="nav__ham" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav__drawer">
+  <nav class="nav__drawer-links">
+    <a href="index.html"    class="nav__drawer-link">Home</a>
+    <a href="services.html" class="nav__drawer-link">Services</a>
+    <a href="process.html"  class="nav__drawer-link">Process</a>
+    <a href="portfolio.html"class="nav__drawer-link">Portfolio</a>
+    <a href="faq.html"      class="nav__drawer-link">FAQ</a>
+    <a href="contact.html"  class="nav__drawer-link">Contact</a>
+  </nav>
+  <a href="contact.html" class="btn btn--yellow btn--full">Get a Free Quote</a>
+</div>
+
+<!-- CONTACT PAGE -->
+<section class="contact-page">
+  <div class="contact-page-glow"></div>
+  <div class="wrap" style="position:relative;z-index:1;">
+    <div class="contact-inner">
+
+      <!-- Left info panel -->
+      <div class="fade-up">
+        <span class="label">Start Your Project</span>
+        <h1 style="color:var(--white);font-size:clamp(2rem,3.5vw,3rem);margin-bottom:16px;line-height:1.1;">Let's Design<br>Your Space.</h1>
+        <p class="contact-info__text">Tell us about your project and we'll get back to you within 24 hours with a scope overview and next steps — no commitment required.</p>
+
+        <div class="c-details">
+          <div class="c-detail">
+            <div class="c-detail__ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+              </svg>
+            </div>
+            <div>
+              <div class="c-detail__lbl">Email</div>
+              <div class="c-detail__val">hello@crafteddesign.com</div>
+            </div>
+          </div>
+          <div class="c-detail">
+            <div class="c-detail__ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="c-detail__lbl">Response Time</div>
+              <div class="c-detail__val">Within 24 hours</div>
+            </div>
+          </div>
+          <div class="c-detail">
+            <div class="c-detail__ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.745 3.745 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.745 3.745 0 013.296-1.043A3.745 3.745 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.745 3.745 0 013.296 1.043 3.745 3.745 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="c-detail__lbl">First Step</div>
+              <div class="c-detail__val">Free scoping call — no payment required</div>
+            </div>
+          </div>
+          <div class="c-detail">
+            <div class="c-detail__ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="c-detail__lbl">Location</div>
+              <div class="c-detail__val">Remote-friendly — serving clients nationwide</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-row">
+          <div class="trust-item"><span class="trust-item__dot"></span>No upfront payment</div>
+          <div class="trust-item"><span class="trust-item__dot"></span>Flat-rate pricing</div>
+          <div class="trust-item"><span class="trust-item__dot"></span>You own all files</div>
+        </div>
+      </div>
+
+      <!-- Right form -->
+      <div class="fade-up" style="transition-delay:.15s;">
+        <div class="c-form-wrap">
+
+          <!-- Success state -->
+          <div class="form-success" id="form-success">
+            <div class="form-success__ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+              </svg>
+            </div>
+            <h3 class="form-success__title">Message Received!</h3>
+            <p class="form-success__text">Thanks for reaching out. We'll review your project details and get back to you within 24 hours with next steps and a scoping overview.</p>
+          </div>
+
+          <!-- Form body -->
+          <div id="form-body">
+            <div class="form-heading">Tell us about your project</div>
+            <form id="quote-form" novalidate>
+
+              <div class="form-grid">
+                <div class="form-f">
+                  <label class="form-lbl" for="fname">First Name *</label>
+                  <input class="form-input" type="text" id="fname" name="fname" placeholder="Alex" required/>
+                </div>
+                <div class="form-f">
+                  <label class="form-lbl" for="lname">Last Name *</label>
+                  <input class="form-input" type="text" id="lname" name="lname" placeholder="Johnson" required/>
+                </div>
+                <div class="form-f">
+                  <label class="form-lbl" for="email">Email Address *</label>
+                  <input class="form-input" type="email" id="email" name="email" placeholder="alex@email.com" required/>
+                </div>
+                <div class="form-f">
+                  <label class="form-lbl" for="phone">Phone Number</label>
+                  <input class="form-input" type="tel" id="phone" name="phone" placeholder="(555) 000-0000"/>
+                </div>
+              </div>
+
+              <!-- Service selector -->
+              <div class="form-f form-f--full" style="margin-bottom:18px;">
+                <label class="form-lbl" style="margin-bottom:10px;">Project Type *</label>
+                <div class="service-options">
+                  <div class="svc-opt">
+                    <input type="radio" id="svc1" name="service" value="single-room"/>
+                    <label for="svc1">
+                      <span class="svc-opt__name">Single Room Redesign</span>
+                      <span class="svc-opt__price">$100</span>
+                    </label>
+                  </div>
+                  <div class="svc-opt">
+                    <input type="radio" id="svc2" name="service" value="deck-existing"/>
+                    <label for="svc2">
+                      <span class="svc-opt__name">Deck / Patio (Existing)</span>
+                      <span class="svc-opt__price">$150–$200</span>
+                    </label>
+                  </div>
+                  <div class="svc-opt">
+                    <input type="radio" id="svc3" name="service" value="deck-new"/>
+                    <label for="svc3">
+                      <span class="svc-opt__name">Deck / Patio (New Build)</span>
+                      <span class="svc-opt__price">$250–$300</span>
+                    </label>
+                  </div>
+                  <div class="svc-opt">
+                    <input type="radio" id="svc4" name="service" value="basement"/>
+                    <label for="svc4">
+                      <span class="svc-opt__name">Basement Design</span>
+                      <span class="svc-opt__price">$200–$300</span>
+                    </label>
+                  </div>
+                  <div class="svc-opt">
+                    <input type="radio" id="svc5" name="service" value="garage"/>
+                    <label for="svc5">
+                      <span class="svc-opt__name">Garage Conversion</span>
+                      <span class="svc-opt__price">$225–$300</span>
+                    </label>
+                  </div>
+                  <div class="svc-opt">
+                    <input type="radio" id="svc6" name="service" value="not-sure"/>
+                    <label for="svc6">
+                      <span class="svc-opt__name">Not Sure Yet</span>
+                      <span class="svc-opt__price">Let's talk</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Budget -->
+              <div class="form-grid" style="margin-bottom:18px;">
+                <div class="form-f">
+                  <label class="form-lbl" for="budget">Renovation Budget</label>
+                  <select class="form-select" id="budget" name="budget">
+                    <option value="" disabled selected>Select a range</option>
+                    <option>Under $5,000</option>
+                    <option>$5,000 – $15,000</option>
+                    <option>$15,000 – $30,000</option>
+                    <option>$30,000 – $60,000</option>
+                    <option>$60,000+</option>
+                    <option>Not sure yet</option>
+                  </select>
+                </div>
+                <div class="form-f">
+                  <label class="form-lbl" for="timeline">Ideal Start Timeline</label>
+                  <select class="form-select" id="timeline" name="timeline">
+                    <option value="" disabled selected>When are you hoping to start?</option>
+                    <option>As soon as possible</option>
+                    <option>Within 1 month</option>
+                    <option>1–3 months</option>
+                    <option>3–6 months</option>
+                    <option>Just exploring</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div class="form-f form-f--full">
+                <label class="form-lbl" for="desc">Project Description *</label>
+                <textarea class="form-ta" id="desc" name="desc" placeholder="Tell us about your space — what you have now, what you're hoping to achieve, any constraints or inspiration you have in mind…" required maxlength="1000"></textarea>
+                <div style="text-align:right;margin-top:5px;font-size:.72rem;color:rgba(255,255,255,.25);" id="char-count">0 / 1000</div>
+              </div>
+
+              <div class="form-footer-row">
+                <p class="form-note">* Required fields. We never share your information.</p>
+                <button type="submit" class="btn btn--yellow btn--lg form-submit-btn">
+                  Send My Request
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                  </svg>
+                </button>
+              </div>
+
+            </form>
+
+            <div class="response-strip">
+              <div class="response-strip__ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <p><strong>We respond within 24 hours.</strong> After we review your request, we'll send a scoping overview and suggested next steps — no payment required until you're ready to proceed.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="f-brand">
+        <div class="f-brand__name">Craft<span>ed</span></div>
+        <p class="f-brand__tag">See it before you build it.</p>
+        <p class="f-brand__text">Professional home design concepts that help homeowners confidently plan their remodel.</p>
+      </div>
+      <div>
+        <div class="f-col__head">Pages</div>
+        <ul class="f-col__list">
+          <li><a href="index.html"    class="f-col__link">Home</a></li>
+          <li><a href="services.html" class="f-col__link">Services</a></li>
+          <li><a href="process.html"  class="f-col__link">Our Process</a></li>
+          <li><a href="portfolio.html"class="f-col__link">Portfolio</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-col__head">Resources</div>
+        <ul class="f-col__list">
+          <li><a href="faq.html"     class="f-col__link">FAQ</a></li>
+          <li><a href="contact.html" class="f-col__link">Get a Quote</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-col__head">Contact</div>
+        <ul class="f-col__list">
+          <li class="f-col__link">hello@crafteddesign.com</li>
+          <li class="f-col__link">Response within 24 hours</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <p>© 2024 Crafted Home Design &amp; Remodeling Consulting. All rights reserved.</p>
+      <p>Built for homeowners who dream big.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // Character counter
+  const desc      = document.getElementById('desc');
+  const charCount = document.getElementById('char-count');
+  desc?.addEventListener('input', () => {
+    charCount.textContent = `${desc.value.length} / 1000`;
+  });
+
+  // Basic form validation highlight
+  document.getElementById('quote-form')?.addEventListener('submit', function(e) {
+    const required = this.querySelectorAll('[required]');
+    let valid = true;
+    required.forEach(field => {
+      if (!field.value.trim()) {
+        field.style.borderColor = 'rgba(220,80,80,.6)';
+        field.style.boxShadow   = '0 0 0 3px rgba(220,80,80,.1)';
+        valid = false;
+        field.addEventListener('input', () => {
+          field.style.borderColor = '';
+          field.style.boxShadow   = '';
+        }, { once: true });
+      }
+    });
+    if (!valid) e.stopImmediatePropagation();
+  }, true); // capture phase so it runs before main.js handler
+</script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Process — Crafted</title>
+  <meta name="description" content="See how Crafted takes your project from first conversation to finished design package in 2–3 weeks."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    .process-section {
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+    .process-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+      opacity: .35;
+      pointer-events: none;
+    }
+    .process-section::after {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(245,166,35,.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .deliverables-section { background: #F5EFE7; }
+
+    .del-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 20px;
+    }
+    @media (max-width:1024px) { .del-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width:600px)  { .del-grid { grid-template-columns: 1fr; } }
+
+    .del-card {
+      padding: 30px 24px;
+      background: var(--white);
+      border: 1px solid var(--cream-darker);
+      border-radius: var(--r-lg);
+      text-align: center;
+      transition: all var(--t) var(--ease);
+    }
+    .del-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--sh-lg);
+      border-color: rgba(245,166,35,.25);
+    }
+    .del-card__ico {
+      width: 54px; height: 54px;
+      background: linear-gradient(135deg, var(--brown), var(--brown-light));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--yellow);
+      margin: 0 auto 18px;
+    }
+    .del-card__ico svg { width: 24px; height: 24px; }
+    .del-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+      font-family: var(--font-body);
+    }
+    .del-card p { font-size: .875rem; color: var(--gray); line-height: 1.65; }
+
+    .consult-banner {
+      background: var(--brown);
+      border-radius: var(--r-lg);
+      padding: 40px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+      margin-top: 56px;
+    }
+    .consult-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(87deg,transparent 0px,transparent 22px,rgba(255,255,255,.018) 22px,rgba(255,255,255,.018) 23px);
+      pointer-events: none;
+    }
+    .consult-banner__text h3 {
+      font-size: 1.375rem;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .consult-banner__text p {
+      font-size: .9375rem;
+      color: rgba(255,255,255,.65);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__name">Craft<span>ed</span></span>
+        <span class="nav__sub">Home Design &amp; Remodeling</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="index.html"    class="nav__link">Home</a>
+        <a href="services.html" class="nav__link">Services</a>
+        <a href="process.html"  class="nav__link">Process</a>
+        <a href="portfolio.html"class="nav__link">Portfolio</a>
+        <a href="faq.html"      class="nav__link">FAQ</a>
+      </nav>
+      <a href="contact.html" class="btn btn--yellow nav__cta-d">Get a Quote</a>
+      <button class="nav__ham" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav__drawer">
+  <nav class="nav__drawer-links">
+    <a href="index.html"    class="nav__drawer-link">Home</a>
+    <a href="services.html" class="nav__drawer-link">Services</a>
+    <a href="process.html"  class="nav__drawer-link">Process</a>
+    <a href="portfolio.html"class="nav__drawer-link">Portfolio</a>
+    <a href="faq.html"      class="nav__drawer-link">FAQ</a>
+    <a href="contact.html"  class="nav__drawer-link">Contact</a>
+  </nav>
+  <a href="contact.html" class="btn btn--yellow btn--full">Get a Free Quote</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="ph">
+  <div class="wrap">
+    <div class="ph__content">
+      <span class="label">Clear &amp; Collaborative</span>
+      <h1 class="ph__title">Our Process</h1>
+      <p class="ph__sub">From first conversation to final deliverable in 2–3 weeks. Multiple touchpoints ensure your design is exactly what you envisioned.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section process-section">
+  <div class="wrap" style="position:relative;z-index:1;">
+    <div class="sh sh--c sh--light fade-up">
+      <span class="label">Week by Week</span>
+      <h2 class="sh__title">The Full Client Journey</h2>
+      <p class="sh__sub">Every milestone is built around your feedback — we never move forward without your approval.</p>
+    </div>
+
+    <div class="process-cols">
+      <!-- Timeline -->
+      <div class="timeline stagger">
+
+        <div class="tl-item">
+          <div class="tl-dot">1</div>
+          <div class="tl-week">Week 1 · Day 1–2</div>
+          <div class="tl-title">Discovery Consultation</div>
+          <p class="tl-text">We start with a detailed conversation about your space, goals, and style preferences. We gather measurements, reference images, and any constraints (structural, budget, HOA) that will shape the design.</p>
+          <div class="tl-tags">
+            <span class="tl-tag">Project scope</span>
+            <span class="tl-tag">Budget review</span>
+            <span class="tl-tag">Style alignment</span>
+            <span class="tl-tag">Measurements</span>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot">2</div>
+          <div class="tl-week">Week 1 · Day 3–5</div>
+          <div class="tl-title">Initial Concept Development</div>
+          <p class="tl-text">We build the first round of 3D concepts using SketchUp or Revit — exploring 1–2 layout options with preliminary material palettes. This gives you something concrete to react to before we go deep on details.</p>
+          <div class="tl-tags">
+            <span class="tl-tag">3D layout drafts</span>
+            <span class="tl-tag">Material mood board</span>
+            <span class="tl-tag">1–2 layout options</span>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot">3</div>
+          <div class="tl-week">Week 1–2 · Day 5–7</div>
+          <div class="tl-title">Concept Review &amp; Feedback</div>
+          <p class="tl-text">We present the initial concepts and walk through them together. You tell us what's working, what to change, and what direction resonates most. This is the most collaborative part of the process.</p>
+          <div class="tl-tags">
+            <span class="tl-tag">Live walkthrough</span>
+            <span class="tl-tag">Revision notes</span>
+            <span class="tl-tag">Direction locked</span>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot">4</div>
+          <div class="tl-week">Week 2–3 · Day 8–14</div>
+          <div class="tl-title">Design Refinement</div>
+          <p class="tl-text">We incorporate all feedback and push the chosen concept to completion — finalizing materials, furniture selections, lighting, and all details. Product links and pricing are researched and included.</p>
+          <div class="tl-tags">
+            <span class="tl-tag">Final 3D renders</span>
+            <span class="tl-tag">Full material spec</span>
+            <span class="tl-tag">Product sourcing</span>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot">5</div>
+          <div class="tl-week">Week 2–3 · Day 14–18</div>
+          <div class="tl-title">Final Deliverables</div>
+          <p class="tl-text">We compile and deliver your complete design package — all drawings, renderings, specifications, and product lists in organized PDF and editable formats. A final consultation walkthrough is included to answer any questions before you bring in your contractor.</p>
+          <div class="tl-tags">
+            <span class="tl-tag">Dimensioned drawings</span>
+            <span class="tl-tag">Elevation views</span>
+            <span class="tl-tag">Material binder</span>
+            <span class="tl-tag">Contractor handoff</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Highlights panel -->
+      <div class="process-highlights fade-up" style="transition-delay:.2s;">
+        <div class="p-highlight">
+          <h4>Multiple Consultation Touchpoints</h4>
+          <p>You're never left guessing where your project stands. Every phase includes a dedicated check-in — initial scope, concept review, and final walkthrough as standard.</p>
+        </div>
+        <div class="p-highlight">
+          <h4>Feedback-Driven Design</h4>
+          <p>We don't lock in directions without your input. Each round of concepts is presented as a conversation, not a finished product — your voice shapes every decision.</p>
+        </div>
+        <div class="p-highlight">
+          <h4>Contractor-Ready Output</h4>
+          <p>Your final package is built for real-world execution. Dimensioned plans, call-outs, and specifications mean your contractor can quote and build without back-and-forth.</p>
+        </div>
+        <div class="p-highlight">
+          <h4>Typical Timeline: 2–3 Weeks</h4>
+          <p>Most projects complete within 14–18 business days depending on complexity, feedback speed, and revision rounds. Rush timelines can sometimes be accommodated.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERABLES -->
+<section class="section deliverables-section">
+  <div class="wrap">
+    <div class="sh sh--c fade-up">
+      <span class="label">What You Receive</span>
+      <h2 class="sh__title">Your Complete Design Package</h2>
+      <p class="sh__sub">Every deliverable is designed to be handed directly to your contractor, supplier, or permit office — no interpretation required.</p>
+    </div>
+    <div class="del-grid stagger">
+      <div class="del-card">
+        <div class="del-card__ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0H3"/>
+          </svg>
+        </div>
+        <h4>3D Renderings</h4>
+        <p>Photorealistic concept images from multiple angles so you can truly see your finished space.</p>
+      </div>
+      <div class="del-card">
+        <div class="del-card__ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+          </svg>
+        </div>
+        <h4>Floor Plans &amp; Elevations</h4>
+        <p>Dimensioned drawings with full annotations — exactly what your contractor needs to estimate and build.</p>
+      </div>
+      <div class="del-card">
+        <div class="del-card__ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+          </svg>
+        </div>
+        <h4>Material &amp; Product Spec Sheet</h4>
+        <p>Every finish, fixture, and furniture piece with product links, model numbers, and budget-tier alternatives.</p>
+      </div>
+      <div class="del-card">
+        <div class="del-card__ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+          </svg>
+        </div>
+        <h4>Full Design Binder (PDF)</h4>
+        <p>Everything compiled into a single shareable document — ready to send to multiple contractors for competitive quotes.</p>
+      </div>
+    </div>
+
+    <div class="consult-banner">
+      <div class="consult-banner__text" style="position:relative;z-index:1;">
+        <h3>Ready to Get Started?</h3>
+        <p>Book a free intro call — we'll scope your project and give you a timeline before you commit to anything.</p>
+      </div>
+      <a href="contact.html" class="btn btn--yellow btn--lg" style="position:relative;z-index:1;">Book a Consultation →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="f-brand">
+        <div class="f-brand__name">Craft<span>ed</span></div>
+        <p class="f-brand__tag">See it before you build it.</p>
+        <p class="f-brand__text">Professional home design concepts that help homeowners confidently plan their remodel.</p>
+      </div>
+      <div>
+        <div class="f-col__head">Pages</div>
+        <ul class="f-col__list">
+          <li><a href="index.html"    class="f-col__link">Home</a></li>
+          <li><a href="services.html" class="f-col__link">Services</a></li>
+          <li><a href="process.html"  class="f-col__link">Our Process</a></li>
+          <li><a href="portfolio.html"class="f-col__link">Portfolio</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-col__head">Resources</div>
+        <ul class="f-col__list">
+          <li><a href="faq.html"     class="f-col__link">FAQ</a></li>
+          <li><a href="contact.html" class="f-col__link">Get a Quote</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-col__head">Contact</div>
+        <ul class="f-col__list">
+          <li class="f-col__link">hello@crafteddesign.com</li>
+          <li class="f-col__link">Response within 24 hours</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <p>© 2024 Crafted Home Design &amp; Remodeling Consulting. All rights reserved.</p>
+      <p>Built for homeowners who dream big.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

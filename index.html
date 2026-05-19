@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crafted — Home Design & Remodeling Consulting</title>
+  <meta name="description" content="Professional home design concepts that help homeowners confidently plan their remodel. See it before you build it."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    /* Homepage-only extras */
+    .hero-bg-accent {
+      position: absolute;
+      top: -120px; right: -80px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(92,51,23,.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .section--warm { background: #F5EFE7; }
+    .section--dark2 { background: var(--charcoal); }
+    .section--wood {
+      background: var(--brown);
+      position: relative;
+      overflow: hidden;
+    }
+    .section--wood::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        87deg,
+        transparent 0px, transparent 22px,
+        rgba(255,255,255,.016) 22px, rgba(255,255,255,.016) 23px
+      );
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav">
+  <div class="wrap">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__name">Craft<span>ed</span></span>
+        <span class="nav__sub">Home Design &amp; Remodeling</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="index.html"    class="nav__link">Home</a>
+        <a href="services.html" class="nav__link">Services</a>
+        <a href="process.html"  class="nav__link">Process</a>
+        <a href="portfolio.html"class="nav__link">Portfolio</a>
+        <a href="faq.html"      class="nav__link">FAQ</a>
+      </nav>
+      <a href="contact.html" class="btn btn--yellow nav__cta-d">Get a Quote</a>
+      <button class="nav__ham" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div class="nav__drawer" aria-hidden="true">
+  <nav class="nav__drawer-links">
+    <a href="index.html"    class="nav__drawer-link">Home</a>
+    <a href="services.html" class="nav__drawer-link">Services</a>
+    <a href="process.html"  class="nav__drawer-link">Process</a>
+    <a href="portfolio.html"class="nav__drawer-link">Portfolio</a>
+    <a href="faq.html"      class="nav__drawer-link">FAQ</a>
+    <a href="contact.html"  class="nav__drawer-link">Contact</a>
+  </nav>
+  <a href="contact.html" class="btn btn--yellow btn--full">Get a Free Quote</a>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero__grain"></div>
+  <div class="hero-bg-accent"></div>
+  <div class="hero__glow"></div>
+  <div class="wrap">
+    <div class="hero__content fade-in">
+      <span class="hero__eyebrow">Home Design &amp; Remodeling Consulting</span>
+      <h1 class="hero__title">See It<br><em>Before</em> You Build It</h1>
+      <p class="hero__sub">Professional home design concepts that help homeowners confidently plan their remodel — before a single nail is driven.</p>
+      <div class="hero__ctas">
+        <a href="services.html" class="btn btn--yellow btn--lg">View Our Services</a>
+        <a href="contact.html"  class="btn btn--outline-w btn--lg">Get a Free Quote</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero__scroll" aria-hidden="true">
+    <div class="hero__scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section class="section" style="background:var(--white);">
+  <div class="wrap">
+    <div class="sh sh--c fade-up">
+      <span class="label">Simple &amp; Clear</span>
+      <h2 class="sh__title">How It Works</h2>
+      <p class="sh__sub">From first conversation to final design — a guided process built around you.</p>
+    </div>
+    <div class="steps stagger">
+      <!-- Step 1 -->
+      <div class="step">
+        <div class="step__num">1</div>
+        <div class="step__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+          </svg>
+        </div>
+        <h3 class="step__title">Book a Consultation</h3>
+        <p class="step__text">Tell us about your space, goals, and budget. We'll align on scope, timeline, and what's possible — no commitment required.</p>
+      </div>
+      <!-- Step 2 -->
+      <div class="step">
+        <div class="step__num">2</div>
+        <div class="step__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/>
+          </svg>
+        </div>
+        <h3 class="step__title">We Design Your Vision</h3>
+        <p class="step__text">Using SketchUp and Revit, we build detailed 3D concepts with layouts, materials, and furniture — refined with your feedback.</p>
+      </div>
+      <!-- Step 3 -->
+      <div class="step">
+        <div class="step__num">3</div>
+        <div class="step__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.745 3.745 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.745 3.745 0 013.296-1.043A3.745 3.745 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.745 3.745 0 013.296 1.043 3.745 3.745 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+          </svg>
+        </div>
+        <h3 class="step__title">You Build With Confidence</h3>
+        <p class="step__text">Walk away with contractor-ready drawings, material lists, and a complete design package — ready to hand off to any builder.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY CRAFTED ===================== -->
+<section class="section section--warm">
+  <div class="wrap">
+    <div class="why-grid">
+      <!-- Left copy -->
+      <div class="fade-up">
+        <span class="label">Why Choose Us</span>
+        <h2 class="sh__title" style="margin-bottom:16px;">Design Confidence<br>at Every Step</h2>
+        <p style="color:var(--gray);font-size:1.0625rem;line-height:1.78;margin-bottom:32px;">We don't just hand you a pretty picture. Every Crafted project delivers professional drawings, product specifications, and a clear vision your contractor can act on — saving you money, stress, and surprises.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="services.html" class="btn btn--yellow">Our Services</a>
+          <a href="contact.html"  class="btn btn--outline-d">Get a Quote</a>
+        </div>
+      </div>
+      <!-- Right value props -->
+      <div class="why-props stagger">
+        <div class="why-prop">
+          <div class="why-prop__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Visualize Before You Spend</h4>
+            <p>See your finished space in 3D before committing to a single purchase or contractor.</p>
+          </div>
+        </div>
+        <div class="why-prop">
+          <div class="why-prop__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0H3"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Professional SketchUp &amp; Revit Designs</h4>
+            <p>Industry-standard software used by architects and interior designers worldwide.</p>
+          </div>
+        </div>
+        <div class="why-prop">
+          <div class="why-prop__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Complete Material &amp; Product Recommendations</h4>
+            <p>Every finish, fixture, and furniture piece is researched and spec'd for your exact budget.</p>
+          </div>
+        </div>
+        <div class="why-prop">
+          <div class="why-prop__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Contractor-Ready Drawings Included</h4>
+            <p>Full build drawings your contractor can price, permit, and execute without guesswork.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section section--wood">
+  <div class="wrap">
+    <div class="about-inner">
+      <div class="fade-up">
+        <span class="label">Our Story</span>
+        <h2 class="sh__title" style="color:var(--white);margin-bottom:18px;">Two Designers.<br>One Vision.</h2>
+        <p class="about-text">Crafted was built by two designers who believe every homeowner deserves to see their dream space before a single nail is driven. We combine professional design software with real-world construction knowledge to deliver plans you can actually build from.</p>
+        <a href="contact.html" class="btn btn--yellow">Start Your Project</a>
+        <div class="about-stats">
+          <div class="a-stat">
+            <div class="a-stat__n">50+</div>
+            <div class="a-stat__l">Projects Delivered</div>
+          </div>
+          <div class="a-stat">
+            <div class="a-stat__n">2–3</div>
+            <div class="a-stat__l">Week Turnaround</div>
+          </div>
+          <div class="a-stat">
+            <div class="a-stat__n">100%</div>
+            <div class="a-stat__l">Client Satisfaction</div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-up" style="transition-delay:.15s;">
+        <div class="team-row">
+          <div class="member">
+            <div class="member__av">
+              <div class="member__av-inner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="member__name">Alex R.</div>
+            <div class="member__role">Lead Designer</div>
+          </div>
+          <div class="team-amp">&amp;</div>
+          <div class="member">
+            <div class="member__av">
+              <div class="member__av-inner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="member__name">Jordan M.</div>
+            <div class="member__role">Design &amp; Plans</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="section" style="background:var(--cream);">
+  <div class="wrap">
+    <div class="sh sh--c fade-up">
+      <span class="label">Client Stories</span>
+      <h2 class="sh__title">What Homeowners Say</h2>
+      <p class="sh__sub">Real feedback from people who saw their space come to life before breaking ground.</p>
+    </div>
+    <div class="testi-grid stagger">
+      <!-- T1 -->
+      <div class="testi">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"/></svg>
+        </div>
+        <p class="testi-quote">"I was about to spend $40,000 on a basement remodel without really knowing what I was getting. Crafted gave me a full 3D render and I was able to show my contractor exactly what I wanted. Zero guesswork."</p>
+        <div class="testi-author">
+          <div class="testi-av">M</div>
+          <div>
+            <div class="testi-name">Marcus T.</div>
+            <div class="testi-desc">Basement Remodel — Columbus, OH</div>
+          </div>
+        </div>
+      </div>
+      <!-- T2 -->
+      <div class="testi">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"/></svg>
+        </div>
+        <p class="testi-quote">"The deck design was absolutely gorgeous and the price was beyond reasonable. We got the full layout, material list, and renderings for $275. Our contractor was impressed with the level of detail."</p>
+        <div class="testi-author">
+          <div class="testi-av">S</div>
+          <div>
+            <div class="testi-name">Sarah &amp; Dan K.</div>
+            <div class="testi-desc">Deck New Build — Nashville, TN</div>
+          </div>
+        </div>
+      </div>
+      <!-- T3 -->
+      <div class="testi">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"/></svg>
+        </div>
+        <p class="testi-quote">"Converted our garage to a home office and guest suite. Crafted laid out the whole space, showed us exactly how the natural light would flow, and gave our contractor everything they needed. Came in under budget!"</p>
+        <div class="testi-author">
+          <div class="testi-av">P</div>
+          <div>
+            <div class="testi-name">Priya N.</div>
+            <div class="testi-desc">Garage Conversion — Austin, TX</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA BAND ===================== -->
+<div class="cta-band">
+  <div class="wrap">
+    <div class="cta-band__inner">
+      <div>
+        <h2 class="cta-band__title">Ready to See Your Space Come to Life?</h2>
+        <p class="cta-band__sub">Get a free quote in 24 hours — no obligation, no pressure.</p>
+      </div>
+      <a href="contact.html" class="btn btn--dark btn--lg">Get a Free Quote →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="f-brand">
+        <div class="f-brand__name">Craft<span>ed</span></div>
+        <p class="f-brand__tag">See it before you build it.</p>
+        <p class="f-brand__text">Professional home design concepts that help homeowners confidently plan their remodel — before a single nail is driven.</p>
+      </div>
+      <div>
+        <div class="f-col__head">Pages</div>
+        <ul class="f-col__list">
+          <li><a href="index.html"    class="f-col__link">Home</a></li>
+          <li><a href="services.html" class="f-col__link">Services</a></li>
+          <li><a href="process.html"  class="f-col__link">Our Process</a></li>
+          <li><a href="portfolio.html"class="f-col__link">Portfolio</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-col__head">Resources</div>
+        <ul class="f-col__list">
+          <li><a href="faq.html"     class="f-col__link">FAQ</a></li>
+          <li><a href="contact.html" class="f-col__link">Get a Quote</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-col__head">Contact</div>
+        <ul class="f-col__list">
+          <li class="f-col__link">hello@crafteddesign.com</li>
+          <li class="f-col__link">Response within 24 hours</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <p>© 2024 Crafted Home Design &amp; Remodeling Consulting. All rights reserved.</p>
+      <p>Built for homeowners who dream big.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

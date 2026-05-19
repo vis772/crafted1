@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQ — Crafted</title>
+  <meta name="description" content="Answers to common questions about Crafted's home design services, timelines, deliverables, and how consultations work."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    .faq-categories {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+      justify-content: center;
+    }
+    .faq-cat-btn {
+      padding: 7px 18px;
+      border-radius: var(--r-full);
+      font-size: .8rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+      border: 1.5px solid var(--cream-darker);
+      color: var(--gray);
+      background: var(--white);
+      cursor: pointer;
+      transition: all var(--t) var(--ease);
+    }
+    .faq-cat-btn:hover, .faq-cat-btn.active {
+      background: var(--brown);
+      color: var(--white);
+      border-color: var(--brown);
+    }
+
+    .faq-section-title {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--yellow-dark);
+      margin: 40px 0 16px;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .faq-section-title:first-of-type { margin-top: 0; }
+
+    .still-have {
+      max-width: 780px;
+      margin: 52px auto 0;
+      padding: 40px;
+      background: var(--brown);
+      border-radius: var(--r-lg);
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+    .still-have::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(87deg,transparent 0px,transparent 22px,rgba(255,255,255,.018) 22px,rgba(255,255,255,.018) 23px);
+      pointer-events: none;
+    }
+    .still-have__icon {
+      flex-shrink: 0;
+      width: 56px; height: 56px;
+      background: rgba(245,166,35,.15);
+      border: 1px solid rgba(245,166,35,.3);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--yellow);
+      position: relative; z-index: 1;
+    }
+    .still-have__icon svg { width: 24px; height: 24px; }
+    .still-have__body { flex: 1; position: relative; z-index: 1; }
+    .still-have__body h3 { font-size: 1.25rem; color: var(--white); margin-bottom: 6px; }
+    .still-have__body p  { font-size: .9rem; color: rgba(255,255,255,.65); line-height: 1.65; }
+    .still-have .btn { position: relative; z-index: 1; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__name">Craft<span>ed</span></span>
+        <span class="nav__sub">Home Design &amp; Remodeling</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="index.html"    class="nav__link">Home</a>
+        <a href="services.html" class="nav__link">Services</a>
+        <a href="process.html"  class="nav__link">Process</a>
+        <a href="portfolio.html"class="nav__link">Portfolio</a>
+        <a href="faq.html"      class="nav__link">FAQ</a>
+      </nav>
+      <a href="contact.html" class="btn btn--yellow nav__cta-d">Get a Quote</a>
+      <button class="nav__ham" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav__drawer">
+  <nav class="nav__drawer-links">
+    <a href="index.html"    class="nav__drawer-link">Home</a>
+    <a href="services.html" class="nav__drawer-link">Services</a>
+    <a href="process.html"  class="nav__drawer-link">Process</a>
+    <a href="portfolio.html"class="nav__drawer-link">Portfolio</a>
+    <a href="faq.html"      class="nav__drawer-link">FAQ</a>
+    <a href="contact.html"  class="nav__drawer-link">Contact</a>
+  </nav>
+  <a href="contact.html" class="btn btn--yellow btn--full">Get a Free Quote</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="ph">
+  <div class="wrap">
+    <div class="ph__content">
+      <span class="label">Common Questions</span>
+      <h1 class="ph__title">Frequently Asked Questions</h1>
+      <p class="ph__sub">Everything you need to know about working with Crafted — from first contact to final delivery.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="background:var(--white);">
+  <div class="wrap">
+    <div class="sh sh--c fade-up">
+      <span class="label">Got Questions?</span>
+      <h2 class="sh__title">We've Got Answers</h2>
+      <p class="sh__sub">Can't find what you're looking for? Reach out directly — we respond within 24 hours.</p>
+    </div>
+
+    <!-- DELIVERABLES -->
+    <p class="faq-section-title">Deliverables &amp; Output</p>
+    <div class="faq-list fade-up">
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="faq-q__text">What do I receive at the end of my project?</span>
+          <span class="faq-q__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a__inner">
+            You'll receive a complete design package as a PDF and editable file set, including: dimensioned floor plans and elevation drawings, photorealistic 3D renderings from multiple angles, a full material and product specification sheet with product links and pricing, a furniture and fixture sourcing list, and a final consultation walkthrough session. Everything is organized so you can hand it directly to your contractor or use it to get competitive quotes.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="faq-q__text">Are the drawings contractor-ready and permit-ready?</span>
+          <span class="faq-q__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a__inner">
+            Our drawings are designed to be contractor-ready — dimensioned, annotated, and clear enough for any builder to estimate and execute from. For structural or permit-required work, your contractor or a local structural engineer may need to stamp or supplement the drawings depending on your municipality's requirements. We'll always let you know upfront what additional steps may be needed for your specific project type.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TIMELINE -->
+    <p class="faq-section-title">Timeline &amp; Process</p>
+    <div class="faq-list fade-up">
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="faq-q__text">How long does a project take?</span>
+          <span class="faq-q__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a__inner">
+            Most projects complete within 14–18 business days from the initial consultation. Simpler projects like a single room redesign often finish closer to 10 days. More complex builds — like a full basement or garage conversion — may take the full 3 weeks. Timeline also depends on how quickly you're able to provide feedback between rounds. We'll give you a specific timeline estimate after our scoping call.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="faq-q__text">How do consultations work?</span>
+          <span class="faq-q__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a__inner">
+            All consultations are conducted virtually via video call (Zoom, Google Meet, or FaceTime — your preference). During the discovery consultation, we walk through your space together using photos, videos, or a live camera tour. For local clients we can also schedule an in-person visit. Concept review consultations are screen-share sessions where we walk through the 3D models and designs together in real time, so you can ask questions and give feedback on the spot.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="faq-q__text">What if I want revisions?</span>
+          <span class="faq-q__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a__inner">
+            Every package includes one full round of revisions after the initial concept presentation. This covers layout changes, material swaps, furniture updates, and any direction shifts based on your feedback. If you need additional revision rounds beyond what's included, we offer them at a flat $50 per round. We find that most clients are fully satisfied within the included revision, but we want you to feel completely confident before we finalize anything.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SCOPE -->
+    <p class="faq-section-title">Project Scope</p>
+    <div class="faq-list fade-up">
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="faq-q__text">Do you handle kitchens or bathrooms?</span>
+          <span class="faq-q__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a__inner">
+            Currently, our Single Room Redesign service focuses on living rooms, bedrooms, dining rooms, home offices, and multipurpose spaces. We do not currently offer kitchen or bathroom design as these involve complex plumbing and cabinetry specification that requires a different scope of work. We're exploring expanding into kitchen and bath in the future — reach out and we'll let you know when that becomes available.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="faq-q__text">Can I use your drawings with any contractor or builder?</span>
+          <span class="faq-q__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a__inner">
+            Yes — absolutely. You own your design package completely. The files are yours to share with any contractor, supplier, or builder of your choosing. We actually encourage you to get multiple quotes using the same drawings so you can compare pricing. Many of our clients use the deliverables to get 2–3 contractor bids before making a hiring decision, which often saves them significant money.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="faq-q__text">Can you work with any budget level?</span>
+          <span class="faq-q__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a__inner">
+            Yes. During your discovery consultation, we'll discuss your renovation budget and make sure our material and product recommendations align with it. We provide tiered alternatives — budget-friendly, mid-range, and premium options — for key selections so you have flexibility. Our design fee is fixed regardless of your renovation budget, so a $15,000 deck project gets the same level of design attention as a $60,000 one.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="faq-q__text">Do you work with clients outside your local area?</span>
+          <span class="faq-q__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a__inner">
+            Yes — our entire process is designed to work remotely. All consultations are virtual, measurements can be self-submitted or gathered from plans you already have, and all deliverables are digital. We've worked with homeowners across the country and the experience is identical to in-person. If you're local and want an in-person site visit, we're happy to arrange that too.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- STILL HAVE QUESTIONS -->
+    <div class="still-have fade-up">
+      <div class="still-have__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/>
+        </svg>
+      </div>
+      <div class="still-have__body">
+        <h3>Still Have Questions?</h3>
+        <p>We're happy to chat before you commit to anything. Send us a message and we'll get back to you within 24 hours.</p>
+      </div>
+      <a href="contact.html" class="btn btn--yellow">Contact Us →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="wrap">
+    <div class="cta-band__inner">
+      <div>
+        <h2 class="cta-band__title">Ready to Start Your Project?</h2>
+        <p class="cta-band__sub">Book a free scoping call — we'll outline the timeline and package before you pay a thing.</p>
+      </div>
+      <a href="contact.html" class="btn btn--dark btn--lg">Get a Free Quote →</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="f-brand">
+        <div class="f-brand__name">Craft<span>ed</span></div>
+        <p class="f-brand__tag">See it before you build it.</p>
+        <p class="f-brand__text">Professional home design concepts that help homeowners confidently plan their remodel.</p>
+      </div>
+      <div>
+        <div class="f-col__head">Pages</div>
+        <ul class="f-col__list">
+          <li><a href="index.html"    class="f-col__link">Home</a></li>
+          <li><a href="services.html" class="f-col__link">Services</a></li>
+          <li><a href="process.html"  class="f-col__link">Our Process</a></li>
+          <li><a href="portfolio.html"class="f-col__link">Portfolio</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-col__head">Resources</div>
+        <ul class="f-col__list">
+          <li><a href="faq.html"     class="f-col__link">FAQ</a></li>
+          <li><a href="contact.html" class="f-col__link">Get a Quote</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-col__head">Contact</div>
+        <ul class="f-col__list">
+          <li class="f-col__link">hello@crafteddesign.com</li>
+          <li class="f-col__link">Response within 24 hours</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <p>© 2024 Crafted Home Design &amp; Remodeling Consulting. All rights reserved.</p>
+      <p>Built for homeowners who dream big.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

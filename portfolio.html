@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio — Crafted</title>
+  <meta name="description" content="Browse sample Crafted design projects — basement concepts, deck designs, room redesigns, and garage conversions."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    .portfolio-grid-full {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 28px;
+    }
+    @media (max-width:768px) { .portfolio-grid-full { grid-template-columns:1fr; } }
+
+    /* Varied card heights for visual interest */
+    .p-card--tall .p-card__vis { height: 300px; }
+    .p-card--wide { grid-column: span 2; }
+    .p-card--wide .p-card__vis { height: 280px; }
+    @media (max-width:768px) { .p-card--wide { grid-column: span 1; } }
+
+    /* Unique gradient themes per project */
+    .theme-basement  .p-card__before { background: linear-gradient(135deg,#1A0A3A,#2D1260); }
+    .theme-basement  .p-card__after  { background: linear-gradient(135deg,#0F2027,#203A43); }
+    .theme-deck      .p-card__before { background: linear-gradient(135deg,#2D4A1E,#3D6B28); }
+    .theme-deck      .p-card__after  { background: linear-gradient(135deg,#1A2F0F,#2E4A1A); }
+    .theme-room      .p-card__before { background: linear-gradient(135deg,#3D1F0A,#5C3317); }
+    .theme-room      .p-card__after  { background: linear-gradient(135deg,#1A1A1A,#2D2D2D); }
+    .theme-garage    .p-card__before { background: linear-gradient(135deg,#1A1A2E,#16213E); }
+    .theme-garage    .p-card__after  { background: linear-gradient(135deg,#0F3460,#533483); }
+    .theme-patio     .p-card__before { background: linear-gradient(135deg,#3B2A1A,#5C3317); }
+    .theme-patio     .p-card__after  { background: linear-gradient(135deg,#1C2B1A,#2E4A28); }
+    .theme-office    .p-card__before { background: linear-gradient(135deg,#1E1E2E,#2D2D4E); }
+    .theme-office    .p-card__after  { background: linear-gradient(135deg,#0A0A0A,#1A1A1A); }
+
+    .p-card__vis-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 100%;
+      padding: 20px;
+      text-align: center;
+    }
+    .p-card__vis-icon { color: rgba(255,255,255,.2); }
+    .p-card__vis-icon svg { width: 48px; height: 48px; }
+    .p-vis-lbl {
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+    }
+    .p-vis-sub {
+      font-size: .72rem;
+      color: rgba(255,255,255,.2);
+      font-style: italic;
+    }
+
+    .portfolio-filter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      justify-content: center;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: var(--r-full);
+      font-size: .8125rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+      border: 1.5px solid var(--cream-darker);
+      color: var(--gray);
+      background: var(--white);
+      cursor: pointer;
+      transition: all var(--t) var(--ease);
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--brown);
+      color: var(--white);
+      border-color: var(--brown);
+    }
+
+    .portfolio-note-block {
+      text-align: center;
+      padding: 32px;
+      background: rgba(92,51,23,.06);
+      border: 1px dashed rgba(92,51,23,.2);
+      border-radius: var(--r-md);
+      margin-top: 48px;
+    }
+    .portfolio-note-block p {
+      color: var(--brown);
+      font-size: .9375rem;
+      font-style: italic;
+      font-weight: 500;
+    }
+    .portfolio-note-block span {
+      display: block;
+      font-size: .8125rem;
+      color: var(--gray);
+      margin-top: 6px;
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    .process-strip {
+      background: var(--charcoal);
+      padding: 60px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .process-strip::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(87deg,transparent 0px,transparent 22px,rgba(255,255,255,.015) 22px,rgba(255,255,255,.015) 23px);
+      pointer-events: none;
+    }
+    .strip-inner {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 1px;
+      background: rgba(255,255,255,.07);
+      border-radius: var(--r-md);
+      overflow: hidden;
+    }
+    @media (max-width:768px) { .strip-inner { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width:480px) { .strip-inner { grid-template-columns: 1fr; } }
+    .strip-cell {
+      background: var(--charcoal);
+      padding: 32px 28px;
+      text-align: center;
+    }
+    .strip-cell__n {
+      font-family: var(--font-heading);
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--yellow);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .strip-cell__l { font-size: .85rem; color: rgba(255,255,255,.5); font-weight: 500; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__name">Craft<span>ed</span></span>
+        <span class="nav__sub">Home Design &amp; Remodeling</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="index.html"    class="nav__link">Home</a>
+        <a href="services.html" class="nav__link">Services</a>
+        <a href="process.html"  class="nav__link">Process</a>
+        <a href="portfolio.html"class="nav__link">Portfolio</a>
+        <a href="faq.html"      class="nav__link">FAQ</a>
+      </nav>
+      <a href="contact.html" class="btn btn--yellow nav__cta-d">Get a Quote</a>
+      <button class="nav__ham" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav__drawer">
+  <nav class="nav__drawer-links">
+    <a href="index.html"    class="nav__drawer-link">Home</a>
+    <a href="services.html" class="nav__drawer-link">Services</a>
+    <a href="process.html"  class="nav__drawer-link">Process</a>
+    <a href="portfolio.html"class="nav__drawer-link">Portfolio</a>
+    <a href="faq.html"      class="nav__drawer-link">FAQ</a>
+    <a href="contact.html"  class="nav__drawer-link">Contact</a>
+  </nav>
+  <a href="contact.html" class="btn btn--yellow btn--full">Get a Free Quote</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="ph">
+  <div class="wrap">
+    <div class="ph__content">
+      <span class="label">Sample Projects</span>
+      <h1 class="ph__title">Our Portfolio</h1>
+      <p class="ph__sub">A look at what's possible — concept designs across every project type we offer. Your vision starts here.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO GRID -->
+<section class="section" style="background:var(--white);">
+  <div class="wrap">
+    <div class="sh sh--c fade-up">
+      <span class="label">Project Concepts</span>
+      <h2 class="sh__title">Before &amp; After Concepts</h2>
+      <p class="sh__sub">Every card shows the transformation potential — from existing state to our design vision.</p>
+    </div>
+
+    <div class="portfolio-filter fade-in">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="basement">Basement</button>
+      <button class="filter-btn" data-filter="deck">Deck &amp; Patio</button>
+      <button class="filter-btn" data-filter="room">Room Redesign</button>
+      <button class="filter-btn" data-filter="garage">Garage</button>
+    </div>
+
+    <div class="portfolio-grid-full stagger">
+
+      <!-- 1. Basement -->
+      <div class="p-card theme-basement" data-type="basement">
+        <div class="p-card__vis">
+          <div class="p-card__before">
+            <div class="p-card__vis-content">
+              <div class="p-card__vis-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+              </div>
+              <span class="p-vis-lbl">Before</span>
+              <span class="p-vis-sub">Unfinished space</span>
+            </div>
+          </div>
+          <div class="p-card__divider"></div>
+          <div class="p-card__after">
+            <div class="p-card__vis-content">
+              <div class="p-card__vis-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+              </div>
+              <span class="p-vis-lbl">After</span>
+              <span class="p-vis-sub">Crafted concept</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-card__info">
+          <span class="p-card__tag">Basement Design</span>
+          <div class="p-card__title">Modern Entertainment Basement</div>
+          <p class="p-card__desc">Open-plan layout with a wet bar, home theater zone, and built-in storage. Full egress window placement and lighting plan included. Delivered in 16 days.</p>
+        </div>
+      </div>
+
+      <!-- 2. Deck New Build -->
+      <div class="p-card theme-deck" data-type="deck">
+        <div class="p-card__vis">
+          <div class="p-card__before">
+            <div class="p-card__vis-content">
+              <div class="p-card__vis-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+              </div>
+              <span class="p-vis-lbl">Before</span>
+              <span class="p-vis-sub">Bare backyard</span>
+            </div>
+          </div>
+          <div class="p-card__divider"></div>
+          <div class="p-card__after">
+            <div class="p-card__vis-content">
+              <div class="p-card__vis-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+              </div>
+              <span class="p-vis-lbl">After</span>
+              <span class="p-vis-sub">Crafted concept</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-card__info">
+          <span class="p-card__tag">Deck — New Build</span>
+          <div class="p-card__title">Multi-Level Cedar Deck</div>
+          <p class="p-card__desc">Two-tier cedar deck with pergola, built-in bench seating, and a dedicated grilling station. Full structural drawings and material spec delivered for permit submission.</p>
+        </div>
+      </div>
+
+      <!-- 3. Living Room (wide) -->
+      <div class="p-card p-card--wide theme-room" data-type="room">
+        <div class="p-card__vis">
+          <div class="p-card__before">
+            <div class="p-card__vis-content">
+              <div class="p-card__vis-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+              </div>
+              <span class="p-vis-lbl">Before</span>
+              <span class="p-vis-sub">Existing layout</span>
+            </div>
+          </div>
+          <div class="p-card__divider"></div>
+          <div class="p-card__after">
+            <div class="p-card__vis-content">
+              <div class="p-card__vis-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+              </div>
+              <span class="p-vis-lbl">After</span>
+              <span class="p-vis-sub">Crafted concept</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-card__info">
+          <span class="p-card__tag">Room Redesign</span>
+          <div class="p-card__title">Open-Concept Living &amp; Dining Room</div>
+          <p class="p-card__desc">Full living room reimagination — furniture layout optimized for traffic flow and natural light, warm wood tones paired with neutral textiles. Sourced furniture links, paint selections, and trim detail included. Completed in 10 days.</p>
+        </div>
+      </div>
+
+      <!-- 4. Garage Conversion -->
+      <div class="p-card theme-garage" data-type="garage">
+        <div class="p-card__vis">
+          <div class="p-card__before">
+            <div class="p-card__vis-content">
+              <div class="p-card__vis-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>
+              </div>
+              <span class="p-vis-lbl">Before</span>
+              <span class="p-vis-sub">Standard garage</span>
+            </div>
+          </div>
+          <div class="p-card__divider"></div>
+          <div class="p-card__after">
+            <div class="p-card__vis-content">
+              <div class="p-card__vis-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+              </div>
+              <span class="p-vis-lbl">After</span>
+              <span class="p-vis-sub">Crafted concept</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-card__info">
+          <span class="p-card__tag">Garage Conversion</span>
+          <div class="p-card__title">ADU Guest Suite &amp; Home Office</div>
+          <p class="p-card__desc">Dual-purpose conversion with a sleeping nook, kitchenette, and dedicated work zone. HVAC placement, insulation spec, and window additions all accounted for in drawings.</p>
+        </div>
+      </div>
+
+      <!-- 5. Patio Refresh -->
+      <div class="p-card theme-patio" data-type="deck">
+        <div class="p-card__vis">
+          <div class="p-card__before">
+            <div class="p-card__vis-content">
+              <div class="p-card__vis-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+              </div>
+              <span class="p-vis-lbl">Before</span>
+              <span class="p-vis-sub">Dated patio</span>
+            </div>
+          </div>
+          <div class="p-card__divider"></div>
+          <div class="p-card__after">
+            <div class="p-card__vis-content">
+              <div class="p-card__vis-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+              </div>
+              <span class="p-vis-lbl">After</span>
+              <span class="p-vis-sub">Crafted concept</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-card__info">
+          <span class="p-card__tag">Deck — Existing</span>
+          <div class="p-card__title">Patio Refresh &amp; Outdoor Dining</div>
+          <p class="p-card__desc">Existing concrete patio refreshed with pavers, outdoor furniture layout, string lighting plan, and planters. Material upgrade recommendations with 3D before/after visual.</p>
+        </div>
+      </div>
+
+      <!-- 6. Home Office -->
+      <div class="p-card theme-office" data-type="room">
+        <div class="p-card__vis">
+          <div class="p-card__before">
+            <div class="p-card__vis-content">
+              <div class="p-card__vis-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0H3"/></svg>
+              </div>
+              <span class="p-vis-lbl">Before</span>
+              <span class="p-vis-sub">Spare bedroom</span>
+            </div>
+          </div>
+          <div class="p-card__divider"></div>
+          <div class="p-card__after">
+            <div class="p-card__vis-content">
+              <div class="p-card__vis-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+              </div>
+              <span class="p-vis-lbl">After</span>
+              <span class="p-vis-sub">Crafted concept</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-card__info">
+          <span class="p-card__tag">Room Redesign</span>
+          <div class="p-card__title">Dedicated Home Office</div>
+          <p class="p-card__desc">Spare bedroom converted into a focused work environment with built-in shelving concept, ergonomic desk layout, task and ambient lighting plan, and full material palette.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="portfolio-note-block fade-up">
+      <p>Sample projects — your vision starts here.</p>
+      <span>All concepts shown are illustrative examples of our design approach. Your project will be fully custom to your space, goals, and budget.</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="process-strip">
+  <div class="wrap" style="position:relative;z-index:1;">
+    <div class="strip-inner">
+      <div class="strip-cell">
+        <div class="strip-cell__n">50+</div>
+        <div class="strip-cell__l">Projects Completed</div>
+      </div>
+      <div class="strip-cell">
+        <div class="strip-cell__n">5</div>
+        <div class="strip-cell__l">Project Types</div>
+      </div>
+      <div class="strip-cell">
+        <div class="strip-cell__n">2–3</div>
+        <div class="strip-cell__l">Week Delivery</div>
+      </div>
+      <div class="strip-cell">
+        <div class="strip-cell__n">100%</div>
+        <div class="strip-cell__l">Satisfaction Rate</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="wrap">
+    <div class="cta-band__inner">
+      <div>
+        <h2 class="cta-band__title">Like What You See? Let's Design Yours.</h2>
+        <p class="cta-band__sub">Every project starts with a free scoping conversation — no commitment required.</p>
+      </div>
+      <a href="contact.html" class="btn btn--dark btn--lg">Start Your Project →</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="f-brand">
+        <div class="f-brand__name">Craft<span>ed</span></div>
+        <p class="f-brand__tag">See it before you build it.</p>
+        <p class="f-brand__text">Professional home design concepts that help homeowners confidently plan their remodel.</p>
+      </div>
+      <div>
+        <div class="f-col__head">Pages</div>
+        <ul class="f-col__list">
+          <li><a href="index.html"    class="f-col__link">Home</a></li>
+          <li><a href="services.html" class="f-col__link">Services</a></li>
+          <li><a href="process.html"  class="f-col__link">Our Process</a></li>
+          <li><a href="portfolio.html"class="f-col__link">Portfolio</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-col__head">Resources</div>
+        <ul class="f-col__list">
+          <li><a href="faq.html"     class="f-col__link">FAQ</a></li>
+          <li><a href="contact.html" class="f-col__link">Get a Quote</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-col__head">Contact</div>
+        <ul class="f-col__list">
+          <li class="f-col__link">hello@crafteddesign.com</li>
+          <li class="f-col__link">Response within 24 hours</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <p>© 2024 Crafted Home Design &amp; Remodeling Consulting. All rights reserved.</p>
+      <p>Built for homeowners who dream big.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // Portfolio filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.p-card[data-type]');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      cards.forEach(card => {
+        const show = filter === 'all' || card.dataset.type === filter;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>
